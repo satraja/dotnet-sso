@@ -72,6 +72,7 @@ If the user cancels or sign-in fails, the API redirects to `/login?error=signin_
 
 - The API sets a cookie named `sso_session`. It is `HttpOnly`, so browser scripts cannot read it, `SameSite=Lax`, and `Secure` outside development.
 - It ends when the browser closes. Some browsers restore cookies when reopened, so it also expires after 8 hours without activity. This is a setting.
+- Activity counts only when the browser itself calls the API, because the UI's server cannot pass a renewed cookie back. Signed-in pages therefore call `/auth/me` from the browser when they are opened or returned to.
 - While it is valid, users are not sent to Google or Microsoft again.
 - The API checks on each request that the user is still active, so disabling or deleting a user ends their session.
 - Signing out ends the session in this app only, not at Google or Microsoft.
@@ -88,7 +89,7 @@ If the user cancels or sign-in fails, the API redirects to `/login?error=signin_
 | Page | Behaviour |
 |---|---|
 | `/` | Goes to `/dashboard` |
-| `/login` | Google and Microsoft buttons. A provider that is not set up is shown as unavailable. |
+| `/login` | Google and Microsoft buttons. A provider that is not set up is shown as unavailable. Goes to `/dashboard` if already signed in. |
 | `/dashboard` | Profile and sign-out button. Goes to `/login` if not signed in. |
 
 ## Production
