@@ -1,0 +1,12 @@
+{
+  "name": "database-design-html",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^12.2.0",
+    "marked": "^18.4.4"
+  }
+}
