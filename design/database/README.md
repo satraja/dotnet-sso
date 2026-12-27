@@ -6,8 +6,6 @@ The entities, migration and SQL script described here arrive with the backend co
 
 Update it in the same pull request as any migration that changes the schema.
 
-`index.html` is generated from this file. After editing, run `npm ci && npm run build` in `design/database/html-build`. This needs Node.js and Google Chrome; outside macOS, set `PUPPETEER_EXECUTABLE_PATH` to Chrome's location.
-
 ## Contents
 
 1. [Scope](#1-scope)

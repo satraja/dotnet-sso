@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- Generated from the README files by html-build/build.mjs. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dotnet-sso documentation</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #14191c);
+  --side: light-dark(#f3f7f7, #1a2125);
+  --text: light-dark(#1d2a2e, #dde6e8);
+  --muted: light-dark(#55666b, #9badb2);
+  --line: light-dark(#d7e1e2, #2f3b40);
+  --accent: light-dark(#0b6b75, #6cc7d1);
+  --bar: 3.5rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 1.25rem); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 1; display: flex; align-items: stretch; gap: 1.5rem; height: var(--bar);
+  padding: 0 1.5rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+header strong { align-self: center; white-space: nowrap; }
+header nav { display: flex; gap: .25rem; overflow-x: auto; }
+header a { display: flex; align-items: center; padding: 0 .85rem; border-bottom: 3px solid transparent; color: var(--muted); text-decoration: none; }
+header a:hover { color: var(--text); }
+header a[aria-current] { border-color: var(--accent); color: var(--text); font-weight: 600; }
+.tab { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); }
+.js .tab:not(.open) { display: none; }
+.side { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); overflow-y: auto; padding: 1.25rem 1rem;
+  background: var(--side); border-right: 1px solid var(--line); font-size: .875rem; }
+.side a { display: block; padding: .25rem .6rem; border-radius: 4px; color: var(--muted); text-decoration: none; }
+.side a.d2 { margin-top: .7rem; color: var(--text); font-weight: 600; }
+.side a.d3 { padding-left: 1.4rem; }
+.side a:hover { color: var(--accent); }
+.doc { width: 100%; max-width: 64rem; padding: 2.5rem 3rem 6rem; }
+.doc > p, .doc > ul, .doc > ol, blockquote { max-width: 46rem; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { margin: 0 0 1rem; font-size: 2.1rem; }
+h2 { margin: 3.5rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 1.5rem; }
+h3 { margin: 2.25rem 0 .75rem; font-size: 1.125rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+code { padding: .1em .3em; border-radius: 3px; background: var(--side);
+  font: .875em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.code { position: relative; }
+pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--side); }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.code button { position: absolute; top: .5rem; right: .5rem; padding: .2rem .6rem; border: 1px solid var(--line);
+  border-radius: 4px; background: var(--bg); color: var(--text); font: .8125rem system-ui, sans-serif; cursor: pointer; }
+.table { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { padding: .5rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { border-bottom-width: 2px; color: var(--muted); white-space: nowrap; }
+td code { white-space: nowrap; }
+figure { margin: 1.25rem 0; padding: 1rem; overflow-x: auto; border: 1px solid var(--line);
+  border-radius: 6px; background: #fff; color-scheme: light; }
+figure svg { display: block; max-width: 100%; height: auto; margin: auto; }
+blockquote { margin: 1rem 0; padding: .1rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--side); }
+@media (max-width: 56rem) {
+  header { gap: .5rem; padding: 0 .5rem; }
+  header strong { display: none; }
+  .tab { display: block; }
+  .side { position: static; height: auto; max-height: 35vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .doc { padding: 1.5rem 1.25rem 4rem; }
+  figure svg { min-width: 34rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  :root { color-scheme: light; }
+  header, .side, .code button { display: none; }
+  .tab, .js .tab:not(.open) { display: block; break-before: page; }
+  .tab:first-child { break-before: auto; }
+  .doc { max-width: none; padding: 0; }
+  figure, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header>
+<strong>dotnet-sso</strong>
+<nav aria-label="Documents">
+{{tabs}}
+</nav>
+</header>
+<main>
+{{body}}
+</main>
+<script>
+// The address holds the open tab and section, such as #database/users, so links and the back button work.
+function openFromAddress() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const tabs = [...document.querySelectorAll('.tab')];
+  const open = tabs.find((tab) => tab.id === id.split('/')[0]) ?? tabs[0];
+  for (const tab of tabs) tab.classList.toggle('open', tab === open);
+  for (const link of document.querySelectorAll('header nav a')) {
+    if (link.hash === '#' + open.id) {
+      link.setAttribute('aria-current', 'page');
+      link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    } else link.removeAttribute('aria-current');
+  }
+  const section = id.includes('/') && document.getElementById(id);
+  if (section) section.scrollIntoView();
+  else scrollTo({ top: 0, behavior: 'instant' });
+}
+addEventListener('hashchange', openFromAddress);
+openFromAddress();
+
+for (const block of document.querySelectorAll('.code')) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Copy';
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(block.querySelector('code').textContent);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Copy failed';
+    }
+    setTimeout(() => (button.textContent = 'Copy'), 1500);
+  });
+  block.append(button);
+}
+</script>
+</body>
+</html>

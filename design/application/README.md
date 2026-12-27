@@ -18,6 +18,23 @@ The data behind it is in the [database design](../database/README.md).
 | Next.js UI | `http://localhost:3000` | Pages only. Never sees provider tokens or client secrets. |
 | .NET API | `http://localhost:5080` | Talks to Google and Microsoft, stores users, owns the session |
 
+```mermaid
+flowchart TB
+    browser["Browser"]
+    subgraph app["This application"]
+        ui["Next.js UI<br/>localhost:3000"]
+        api[".NET API<br/>localhost:5080"]
+    end
+    db[("PostgreSQL")]
+    providers["Google/Microsoft"]
+
+    browser -->|"pages"| ui
+    browser -->|"sign-in, sign-out, session"| api
+    ui -->|"who is signed in?"| api
+    api --> db
+    api <-->|"OAuth"| providers
+```
+
 ## Sign-in flow
 
 ```mermaid
@@ -75,6 +92,18 @@ If the user cancels or sign-in fails, the API redirects to `/login?error=signin_
 - While it is valid, users are not sent to Google or Microsoft again.
 - The API checks on each request that the user is still active, so disabling or deleting a user ends their session.
 - Signing out ends the session in this app only, not at Google or Microsoft.
+
+```mermaid
+stateDiagram-v2
+    state "Signed out" as out
+    state "Signed in" as active
+    [*] --> out
+    out --> active: Google or Microsoft confirms the user
+    active --> active: Activity renews the 8 hours
+    active --> out: Sign out, or close the browser
+    active --> out: 8 hours without activity
+    active --> out: User is disabled or deleted
+```
 
 ## Security rules
 
