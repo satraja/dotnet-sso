@@ -17,7 +17,7 @@ Sign-in with Google and Microsoft: a Next.js UI, and a .NET Web API that runs th
 - Setup is in each folder's `README.md`.
 - Backend tests delete and recreate the `sso_test` database. Never point them at another one.
 - Local data is in the `cauvery` schema of the `postgres` database. Do not touch other databases on the server.
-- After editing `design/database/README.md`, rebuild its HTML: `npm ci && npm run build` in `design/database/html-build`.
+- After editing any `README.md`, rebuild `design/index.html`: `npm ci && npm run build` in `design/html-build`. On feature branches, leave it out and rebuild after merging, because the generated file conflicts easily.
 
 ## Workflow
 
